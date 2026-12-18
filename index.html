@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Przelicznik walut z aktualnymi kursami ECB. Działa w przeglądarce.">
+  <title>Kurs — przelicznik walut</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Kurs</h1>
+      <p class="tagline">Przelicznik walut · kursy referencyjne ECB</p>
+    </header>
+
+    <section class="card" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="sr-only">Przeliczanie</h2>
+      <div class="row">
+        <div class="field">
+          <label for="amount">Kwota</label>
+          <input type="number" id="amount" inputmode="decimal" min="0" step="any" value="100" placeholder="0">
+        </div>
+      </div>
+      <div class="row currencies">
+        <div class="field">
+          <label for="from">Z</label>
+          <select id="from" aria-label="Waluta źródłowa"></select>
+        </div>
+        <button type="button" id="swap" class="swap" aria-label="Zamień waluty" title="Zamień">⇄</button>
+        <div class="field">
+          <label for="to">Na</label>
+          <select id="to" aria-label="Waluta docelowa"></select>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <span class="loading" id="loading" hidden>Ładowanie kursu…</span>
+        <span class="error" id="error" hidden></span>
+        <div id="output" class="output" hidden>
+          <p class="converted"><strong id="converted-value">—</strong></p>
+          <p class="rate" id="rate-info"></p>
+          <p class="date" id="rate-date"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="history-heading">
+      <div class="section-head">
+        <h2 id="history-heading">Historia</h2>
+        <button type="button" id="clear-history" class="text-btn" hidden>Wyczyść</button>
+      </div>
+      <ul id="history" class="history" aria-label="Ostatnie przeliczenia"></ul>
+      <p id="history-empty" class="empty">Brak zapisanych przeliczeń.</p>
+    </section>
+
+    <footer>
+      <p>Dane: <a href="https://www.frankfurter.app/" rel="noopener" target="_blank">Frankfurter</a> (ECB). Bez klucza API.</p>
+      <p class="note">Kursy z poprzedniego dnia roboczego. Offline: ostatni zapisany kurs.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
